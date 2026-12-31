@@ -1,0 +1,550 @@
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>For YOU</title>
+<meta name="claude:search" content="A six-page swipeable New Year 2027 card in pink with a tumble transition, plum serif text, a golden ball task, a heart task with a colour choice, and a styled message for you that ends with fireworks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --blush: #ffd6e7;
+    --pink: #ff8fbb;
+    --pink-mid: #ff5fa2;
+    --pink-deep: #d6336c;
+    --plum: #5a1a3a;
+    --plum-soft: #7a2a52;
+    --gold: #f7c86b;
+    --serif: "Cormorant Garamond", Garamond, Georgia, serif;
+    --script: "Dancing Script", "Brush Script MT", cursive;
+    --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font: 15px/1.55 var(--sans);
+    background: #fde3ee;
+    color: var(--plum);
+    display: grid;
+    place-items: center;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+    box-sizing: border-box;
+  }
+  .carousel {
+    position: relative;
+    width: min(100%, 540px);
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -18px rgba(214, 51, 108, 0.45);
+  }
+  .track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    perspective: 1100px;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .page {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 9% 12%;
+    min-width: 0;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    background:
+      radial-gradient(90% 70% at 50% 0%, #ffffff 0%, transparent 70%),
+      linear-gradient(160deg, var(--blush) 0%, #ffb3d1 55%, var(--pink-mid) 100%);
+  }
+  .page.p2 { background: linear-gradient(200deg, #fff7fa 0%, #ffd0e4 60%, #ff9cc4 100%); }
+  .page.p4 { background: linear-gradient(200deg, #fff0f6 0%, #ffc2dc 70%, #ffa8cb 100%); }
+  .page.p6 { background: linear-gradient(160deg, #ffffff 0%, #ffd6e7 55%, #ff8fbb 100%); }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 50% at 50% 40%, rgba(255, 255, 255, 0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .page.p6::before { background: radial-gradient(60% 50% at 50% 40%, rgba(255, 255, 255, 0.45), transparent 70%); }
+  .page > :not(.field):not(.basket):not(.gate-note):not(.lock):not(.fx) { position: relative; }
+  .line {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 7.2vw, 52px);
+    line-height: 1.12;
+    margin: 0;
+    color: var(--plum);
+    text-wrap: balance;
+  }
+  .line.small { font-size: clamp(20px, 4.4vw, 30px); line-height: 1.3; }
+  .mark { position: relative; display: inline-block; color: #fff; padding: 0 0.15em; z-index: 0; }
+  .mark::before {
+    content: "";
+    position: absolute;
+    left: -0.05em; right: -0.05em;
+    top: 10%; bottom: 8%;
+    background: var(--pink-deep);
+    transform: skewX(-6deg) rotate(-1deg);
+    z-index: -1;
+    border-radius: 3px;
+  }
+  .emoji { margin-top: 4%; font-size: clamp(22px, 4.5vw, 34px); letter-spacing: 0.1em; }
+  .prompt {
+    margin: 6% 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 4.4vw, 28px);
+    color: var(--plum);
+    text-wrap: balance;
+  }
+  .arrow { margin-top: 3%; width: 60%; height: 22px; display: block; color: var(--plum); }
+
+  .lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9% 12%;
+    box-sizing: border-box;
+    text-align: center;
+    background: rgba(255, 224, 238, 0.92);
+    z-index: 5;
+  }
+  .lock[hidden] { display: none; }
+  .lock .line { font-size: clamp(26px, 6vw, 42px); }
+  .lock p { margin: 0; font-size: 14px; font-weight: 600; color: var(--plum-soft); }
+
+  .field { position: absolute; inset: 0; }
+  .ball {
+    position: absolute;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: radial-gradient(circle at 32% 30%, #fff3c4 0%, var(--gold) 38%, #b8862b 100%);
+    box-shadow: 0 6px 14px -6px rgba(214, 51, 108, 0.45);
+  }
+  .ball:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+  .basket {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-width: 64%;
+    min-height: 56px;
+    border: 2px dashed var(--plum-soft);
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .basket .ball { position: static; width: 34px; height: 34px; cursor: default; }
+  .count { font-size: 13px; font-weight: 600; color: var(--plum-soft); margin-top: 3%; }
+
+  .pop {
+    position: absolute;
+    border: 0;
+    background: transparent;
+    color: var(--pink-deep);
+    font-size: 44px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .pop[hidden] { display: none; }
+  .progress { margin-top: 3%; font-size: 13px; font-weight: 600; color: var(--plum-soft); min-height: 1.3em; }
+  .choices { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4%; }
+  .choice {
+    border: 2px solid var(--plum);
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--plum);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: 600 13px/1 var(--sans);
+    cursor: pointer;
+  }
+  .choice[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: #fff; }
+  .colour-text {
+    margin-top: 5%;
+    font-family: var(--serif);
+    font-size: clamp(18px, 3.8vw, 24px);
+    font-style: italic;
+    color: var(--pink-deep);
+    min-height: 2.6em;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .gate-note { margin-top: 4%; font-size: 13px; font-weight: 600; color: var(--plum); min-height: 1.3em; }
+
+  .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .msg-tag { font-family: var(--sans); font-size: clamp(10px, 2vw, 12px); letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; color: var(--pink-deep); margin: 0 0 2%; }
+  .msg {
+    margin: 2% 0 0;
+    max-width: 22ch;
+    font-family: var(--script);
+    font-weight: 700;
+    font-size: clamp(36px, 8.5vw, 60px);
+    line-height: 1.12;
+    color: var(--plum);
+    text-wrap: balance;
+  }
+  .msg-sub {
+    margin: 4% 0 0;
+    max-width: 34ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(16px, 3.4vw, 20px);
+    line-height: 1.4;
+    color: var(--plum);
+    text-wrap: pretty;
+  }
+
+  .nav {
+    position: absolute;
+    bottom: 3%;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .dots { display: flex; gap: 6px; pointer-events: auto; background: rgba(255,255,255,0.55); padding: 6px 10px; border-radius: 99px; }
+  .dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(90,26,58,0.3); border: 0; padding: 0; cursor: pointer; }
+  .dot[aria-current="true"] { background: var(--plum); }
+  .dot:focus-visible, .choice:focus-visible, .ball:focus-visible, .pop:focus-visible {
+    outline: 2px solid var(--plum);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pop { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page { transform: none !important; opacity: 1 !important; }
+  }
+</style>
+
+<main class="carousel" aria-roledescription="carousel" aria-label="New Year 2027 wishes">
+  <div class="track" id="track" tabindex="0">
+
+    <section class="page p1" aria-label="Page 1 of 6">
+      <p class="line">Happy New Year</p>
+      <p class="line"><span class="mark">2027</span></p>
+      <p class="emoji">&#128150;&#10024;&#127881;</p>
+      <p class="prompt">Slide once, please</p>
+      <svg class="arrow" viewBox="0 0 300 22" aria-hidden="true"><path d="M2 11 H290" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M276 1 L296 11 L276 21" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </section>
+
+    <section class="page p2" aria-label="Page 2 of 6">
+      <p class="line small">I just want to say this once,</p>
+      <p class="line"><span class="mark">Thank you</span></p>
+      <p class="line small">for</p>
+      <p class="emoji">&#129505;&#128156;</p>
+      <p class="prompt">Please, slide once more</p>
+      <svg class="arrow" viewBox="0 0 300 22" aria-hidden="true"><path d="M2 11 H290" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M276 1 L296 11 L276 21" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </section>
+
+    <section class="page p3" aria-label="Page 3 of 6, golden balls task">
+      <div class="field" id="balls-field"></div>
+      <p class="line small">Task</p>
+      <p class="line">Drop the 5 golden balls into the <span class="mark">basket</span></p>
+      <p class="count" id="balls-count" role="status" aria-live="polite">Collected: 0 / 5</p>
+      <div class="basket" id="basket" aria-label="Basket"></div>
+    </section>
+
+    <section class="page p4" aria-label="Page 4 of 6">
+      <p class="line">One more thing</p>
+      <p class="emoji">&#128526;&#10024;</p>
+      <p class="prompt">Please, slide one last time</p>
+      <svg class="arrow" viewBox="0 0 300 22" aria-hidden="true"><path d="M2 11 H290" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M276 1 L296 11 L276 21" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <div class="lock" id="lock-4" hidden>
+        <p class="line">Complete the task first</p>
+        <p>Please complete the previous task first.</p>
+      </div>
+    </section>
+
+    <section class="page p5" aria-label="Page 5 of 6, hearts and colour task">
+      <div class="field" id="hearts-field"></div>
+      <p class="line small">Catch three hearts, then</p>
+      <p class="line">pick your <span class="mark">favourite colour</span></p>
+      <p class="progress" id="hearts-progress">Hearts caught: 0 / 3</p>
+      <div class="choices" id="choices">
+        <button class="choice" type="button" data-color="Pink" aria-pressed="false">Pink</button>
+        <button class="choice" type="button" data-color="Blue" aria-pressed="false">Blue</button>
+        <button class="choice" type="button" data-color="White" aria-pressed="false">White</button>
+      </div>
+      <p class="colour-text" id="colour-text" role="status" aria-live="polite"></p>
+      <div class="lock" id="lock-5" hidden>
+        <p class="line">Complete the task first</p>
+        <p>Please complete the previous task first.</p>
+      </div>
+    </section>
+
+    <section class="page p6" aria-label="Page 6 of 6">
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+      <p class="msg-tag">Message for you</p>
+      <p class="msg" id="msg">Happy New Year!</p>
+      <p class="msg-sub" id="msg-sub">I was gonna send a boring forward, but you definitely deserve a little extra effort. Hope 2027 treats you well! 😊</p>
+      <div class="lock" id="lock-6" hidden>
+        <p class="line">Complete the task first</p>
+        <p>Please complete the previous task first.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="nav" aria-label="Carousel navigation">
+    <div class="dots" id="dots"></div>
+  </nav>
+</main>
+
+<script>
+  (function () {
+    var track = document.getElementById('track');
+    var pages = Array.prototype.slice.call(track.querySelectorAll('.page'));
+    var dotsWrap = document.getElementById('dots');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var done = { balls: false, hearts: false, colour: false };
+    var fxPlayed = false;
+
+    function updateLocks() {
+      document.getElementById('lock-4').hidden = done.balls;
+      document.getElementById('lock-5').hidden = done.balls;
+      document.getElementById('lock-6').hidden = done.hearts && done.colour;
+    }
+
+    function currentIndex() {
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    function lockedNow(idx) {
+      if (idx === 3 || idx === 4) return !done.balls;
+      if (idx === 5) return !(done.hearts && done.colour);
+      return false;
+    }
+
+    function go(i) {
+      var target = Math.max(0, Math.min(i, pages.length - 1));
+      track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+    }
+
+    function tumble() {
+      var w = track.clientWidth || 1;
+      var pos = track.scrollLeft / w;
+      pages.forEach(function (p, i) {
+        var d = i - pos;
+        var a = Math.min(1, Math.abs(d));
+        if (reduced) {
+          p.style.transform = '';
+          p.style.opacity = '';
+          return;
+        }
+        p.style.transform = 'rotateX(' + (d * 28) + 'deg) rotateZ(' + (d * -7) + 'deg) translateY(' + (a * 6) + '%) scale(' + (1 - a * 0.08) + ')';
+        p.style.opacity = String(1 - a * 0.55);
+      });
+      var idx = currentIndex();
+      dotsWrap.querySelectorAll('.dot').forEach(function (d, i) {
+        d.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+      if (idx === pages.length - 1 && !fxPlayed && !lockedNow(idx)) {
+        startFireworks();
+      }
+    }
+
+    pages.forEach(function (_, i) {
+      var b = document.createElement('button');
+      b.className = 'dot';
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Page ' + (i + 1));
+      b.addEventListener('click', function () { go(i); });
+      dotsWrap.appendChild(b);
+    });
+
+    track.addEventListener('scroll', function () {
+      window.requestAnimationFrame(tumble);
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      var idx = currentIndex();
+      if (e.key === 'ArrowRight') go(idx + 1);
+      if (e.key === 'ArrowLeft') go(idx - 1);
+    });
+
+    var canvas = document.getElementById('fx');
+    var ctx = canvas.getContext('2d');
+    var rafId = null;
+    var particles = [];
+    var colours = ['#ffffff', '#f7c86b', '#d6336c', '#7a2a52', '#ffffff'];
+
+    function resizeCanvas() {
+      var r = canvas.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function burst(x, y) {
+      var n = 36;
+      var hue = colours[Math.floor(Math.random() * colours.length)];
+      for (var k = 0; k < n; k++) {
+        var ang = (Math.PI * 2 * k) / n + Math.random() * 0.2;
+        var sp = 1.6 + Math.random() * 2.4;
+        particles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.01,
+          color: Math.random() < 0.7 ? hue : colours[Math.floor(Math.random() * colours.length)]
+        });
+      }
+    }
+
+    function frame() {
+      var r = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.vy += 0.035;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      rafId = particles.length ? requestAnimationFrame(frame) : null;
+    }
+
+    function startFireworks() {
+      fxPlayed = true;
+      resizeCanvas();
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      var bursts = 0;
+      var timer = setInterval(function () {
+        burst(w * (0.2 + Math.random() * 0.6), h * (0.15 + Math.random() * 0.4));
+        if (!rafId) rafId = requestAnimationFrame(frame);
+        bursts += 1;
+        if (bursts >= 6) clearInterval(timer);
+      }, 550);
+      burst(w * 0.5, h * 0.3);
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+
+    var ballsField = document.getElementById('balls-field');
+    var basket = document.getElementById('basket');
+    var countEl = document.getElementById('balls-count');
+    var ballSpots = [
+      { top: '24%', left: '10%' },
+      { top: '20%', left: '76%' },
+      { top: '48%', left: '44%' },
+      { top: '40%', left: '84%' },
+      { top: '52%', left: '14%' }
+    ];
+    var collected = 0;
+    ballSpots.forEach(function (s) {
+      var b = document.createElement('button');
+      b.className = 'ball';
+      b.type = 'button';
+      b.style.top = s.top;
+      b.style.left = s.left;
+      b.setAttribute('aria-label', 'Golden ball, drop into the basket');
+      b.addEventListener('click', function () {
+        if (b.parentNode === basket) return;
+        basket.appendChild(b);
+        b.style.top = ''; b.style.left = '';
+        b.setAttribute('aria-label', 'Golden ball in the basket');
+        b.disabled = true;
+        collected += 1;
+        countEl.textContent = 'Collected: ' + collected + ' / 5';
+        if (collected === 5) {
+          done.balls = true;
+          countEl.textContent = 'All balls are in the basket!';
+          updateLocks();
+        }
+      });
+      ballsField.appendChild(b);
+    });
+
+    var heartsField = document.getElementById('hearts-field');
+    var heartsProgress = document.getElementById('hearts-progress');
+    var heartSpots = [
+      { top: '10%', left: '12%' },
+      { top: '42%', left: '82%' },
+      { top: '78%', left: '40%' }
+    ];
+    var popped = 0;
+    heartSpots.forEach(function (s) {
+      var b = document.createElement('button');
+      b.className = 'pop';
+      b.type = 'button';
+      b.innerHTML = '&#9829;';
+      b.style.top = s.top;
+      b.style.left = s.left;
+      b.setAttribute('aria-label', 'Catch heart');
+      b.addEventListener('click', function () {
+        b.hidden = true;
+        popped += 1;
+        heartsProgress.textContent = 'Hearts caught: ' + popped + ' / 3';
+        if (popped === 3) {
+          done.hearts = true;
+          heartsProgress.textContent = 'All three hearts caught!';
+          updateLocks();
+        }
+      });
+      heartsField.appendChild(b);
+    });
+
+    var texts = {
+      Pink: 'Pink for the sweet chaos and laughs you bring along. 😉',
+      Blue: 'Blue for being as refreshing and cool as a clear sky. ✨',
+      White: 'White for a fresh start and all the good memories waiting in 2027. 🤍'
+    };
+    var choices = Array.prototype.slice.call(document.querySelectorAll('.choice'));
+    var colourText = document.getElementById('colour-text');
+    choices.forEach(function (c) {
+      c.addEventListener('click', function () {
+        choices.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        colourText.textContent = texts[c.getAttribute('data-color')];
+        done.colour = true;
+        updateLocks();
+      });
+    });
+
+    updateLocks();
+    tumble();
+  })();
+</script>
